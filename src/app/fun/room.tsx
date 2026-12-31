@@ -20,6 +20,7 @@ const startingPositions: Record<string, Position> = {
   bed: { x: 18, y: 455 },
   desk: { x: 378, y: 374 },
   chair: { x: 527, y: 444 },
+  avatar: { x: 490, y: 258 },
   lamp: { x: 424, y: 202 },
   plant: { x: 355, y: 335 },
   clock: { x: 958, y: 105 },
@@ -30,6 +31,7 @@ const startingPositions: Record<string, Position> = {
   phone: { x: 704, y: 400 },
   mug: { x: 766, y: 450 },
   weights: { x: 1000, y: 518 },
+  photo: { x: 728, y: 375 },
 };
 
 const roomTabs: { id: RoomPanel; label: string; icon: string }[] = [
@@ -181,7 +183,7 @@ export default function Room() {
       setPanel("weather");
       return;
     }
-    if (["laptop", "headphones", "mug", "plant", "desk", "chair", "bed", "shelf", "weights"].includes(id)) {
+    if (["laptop", "headphones", "mug", "plant", "desk", "chair", "bed", "shelf", "weights", "avatar", "photo"].includes(id)) {
       setPanel("desk");
       return;
     }
@@ -274,6 +276,25 @@ export default function Room() {
                 <rect width="60" height="26" fill="#bf7653" />
                 <path d="M0 13H60M30 0V13M0 13V26M60 13V26" fill="none" stroke="#e2a17b" strokeWidth="3" />
               </pattern>
+              <pattern id="floorboards" width="180" height="72" patternUnits="userSpaceOnUse">
+                <rect width="180" height="72" fill="#d2c9b9" />
+                <path d="M0 2H180M0 36H180M0 70H180M55 2V36M145 36V70" fill="none" stroke="#b4a994" strokeWidth="2" />
+                <path d="M12 15H42M104 50H131M153 20H171" stroke="#e4ded2" strokeWidth="2" opacity=".7" />
+              </pattern>
+              <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#fbfaf6" />
+                <stop offset="1" stopColor="#d7d3ca" />
+              </linearGradient>
+              <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#292c2d" />
+                <stop offset=".65" stopColor="#141514" />
+                <stop offset="1" stopColor="#30363a" />
+              </linearGradient>
+              <linearGradient id="chairFabric" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#dbd8d0" />
+                <stop offset=".5" stopColor="#fbfaf6" />
+                <stop offset="1" stopColor="#d9d6ce" />
+              </linearGradient>
               <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
                 <feDropShadow dx="0" dy="9" stdDeviation="8" floodColor="#28241d" floodOpacity=".18" />
               </filter>
@@ -285,12 +306,14 @@ export default function Room() {
 
             <rect width="1200" height="720" fill={night ? "#343832" : "#e9e7e2"} />
             <path d="M74 54H1128V560H74Z" fill="url(#wall)" stroke="#24221e" strokeWidth="2" />
-            <path d="M74 560H1128L1200 720H0Z" fill={night ? "#55584f" : "#d9d6cf"} />
-            <path d="M74 560H1128M0 686H1200M155 565L95 720M365 565L335 720M585 565L585 720M805 565L855 720M1015 565L1115 720" fill="none" stroke="#bcb8b0" strokeWidth="2" />
+            <path d="M74 560H1128L1200 720H0Z" fill={night ? "#55584f" : "url(#floorboards)"} />
+            <path d="M74 560H1128M0 686H1200M155 565L95 720M365 565L335 720M585 565L585 720M805 565L855 720M1015 565L1115 720" fill="none" stroke="#9f988a" strokeWidth="2" opacity=".65" />
             <path d="M84 553H1118" stroke="#25231f" strokeWidth="4" />
-            <ellipse cx="650" cy="651" rx="218" ry="52" fill="#eeece7" stroke="#292722" strokeWidth="3" />
-            <ellipse cx="650" cy="651" rx="177" ry="35" fill="none" stroke="#55514a" strokeWidth="2" />
-            <text x="650" y="658" textAnchor="middle" fill="#68635c" fontFamily="monospace" fontSize="13" letterSpacing="2">DRAG THINGS · CLICK TO EXPLORE</text>
+            <ellipse cx="650" cy="650" rx="270" ry="66" fill="#ebe9e2" stroke="#777168" strokeWidth="10" opacity=".75" />
+            <ellipse cx="650" cy="646" rx="246" ry="59" fill="#f7f5ef" stroke="#292722" strokeWidth="3" />
+            <ellipse cx="650" cy="646" rx="198" ry="43" fill="none" stroke="#55514a" strokeWidth="2" />
+            <ellipse cx="650" cy="646" rx="174" ry="32" fill="none" stroke="#c7c2b8" strokeWidth="1.5" strokeDasharray="3 8" />
+            <text x="650" y="653" textAnchor="middle" fill="#68635c" fontFamily="monospace" fontSize="13" letterSpacing="2">DRAG THINGS · CLICK TO EXPLORE</text>
             <text x="452" y="140" fill={night ? "#f5f1e8" : "#171613"} fontFamily="Arial, sans-serif" fontSize="38" fontWeight="800">Welcome to my</text>
             <g transform="rotate(-2 870 127)">
               <rect x="790" y="92" width="168" height="52" rx="11" fill="#171613" />
@@ -326,17 +349,25 @@ export default function Room() {
                 <path d="M4 -3H266M-14 0V230M284 0V230" stroke="#181714" strokeWidth="9" />
                 <path d="M-3 0V230M273 0V230" stroke="#f9f7f0" strokeWidth="8" />
                 <path d="M-24 0H8M260 0H293M-18 143H5M267 143H291" stroke="#171613" strokeWidth="7" strokeLinecap="round" />
+                <path d="M-18 -6H23L30 236H-10Q2 184 -9 142Q2 96 -18 57Z" fill="#e8e3d7" stroke="#171613" strokeWidth="4" />
+                <path d="M-8 8L4 70L-4 117L9 179L0 225M12 4L6 74L18 127L9 201" fill="none" stroke="#c4beb3" strokeWidth="3" />
+                <path d="M257 -6H293L284 58Q273 100 285 144Q274 192 290 236H250Z" fill="#e8e3d7" stroke="#171613" strokeWidth="4" />
+                <path d="M268 2L279 70L266 127L280 184L272 228M287 14L276 84L288 147L277 205" fill="none" stroke="#c4beb3" strokeWidth="3" />
               </g>
             </RoomItem>
 
             <RoomItem id="bed" label="Bed" {...positionsFor("bed")} {...itemHandlers}>
               <g filter="url(#softShadow)">
-                <rect x="4" y="6" width="286" height="214" rx="18" fill="#f2f0e9" stroke="#171613" strokeWidth="5" />
-                <rect x="0" y="109" width="316" height="121" rx="18" fill="#f8f6ef" stroke="#171613" strokeWidth="5" />
-                <path d="M0 151Q74 98 141 141L198 163L178 219H2Z" fill="#181714" />
-                <path d="M3 143Q52 97 111 120L135 135L102 156Q48 137 7 168Z" fill="#fdfbf6" stroke="#171613" strokeWidth="3" />
-                <path d="M114 139Q166 93 226 117L249 134L214 158Q166 137 127 163Z" fill="#fdfbf6" stroke="#171613" strokeWidth="3" />
-                <path d="M2 215H297" stroke="#171613" strokeWidth="7" />
+                <rect x="2" y="5" width="288" height="212" rx="17" fill="#272622" stroke="#171613" strokeWidth="5" />
+                <rect x="14" y="17" width="264" height="187" rx="10" fill="url(#linen)" stroke="#bcb7ac" strokeWidth="2" />
+                <path d="M8 210H304L292 238H12Z" fill="#5b493d" stroke="#171613" strokeWidth="4" />
+                <path d="M18 105Q80 81 136 105L176 124L176 152Q98 137 18 163Z" fill="#f7f4ed" stroke="#171613" strokeWidth="3" />
+                <path d="M133 105Q196 79 264 105L265 153Q201 134 140 160L124 134Z" fill="#f7f4ed" stroke="#171613" strokeWidth="3" />
+                <path d="M31 112Q74 103 112 113M150 113Q197 101 244 112" fill="none" stroke="#d0cbc1" strokeWidth="2" />
+                <path d="M-5 153Q70 115 148 147Q224 168 296 132L298 218Q174 240 3 222Z" fill="url(#blanket)" stroke="#171613" strokeWidth="4" />
+                <path d="M7 164Q80 133 147 159Q213 183 287 148M8 216Q137 231 291 210" fill="none" stroke="#626665" strokeWidth="2" opacity=".7" />
+                <path d="M48 177Q73 169 98 178M159 181Q185 192 215 180M52 203Q76 196 101 205" fill="none" stroke="#777a76" strokeWidth="1.5" opacity=".75" />
+                <path d="M7 219H299" stroke="#171613" strokeWidth="6" />
               </g>
             </RoomItem>
 
@@ -345,6 +376,9 @@ export default function Room() {
                 <rect x="16" y="93" width="392" height="22" rx="8" fill="#f8f6f0" stroke="#171613" strokeWidth="4" />
                 <path d="M37 115V233M389 115V233" stroke="#171613" strokeWidth="9" />
                 <path d="M45 119V231M382 119V231" stroke="#fdfbf7" strokeWidth="4" />
+                <rect x="130" y="116" width="132" height="28" rx="3" fill="#e8e5dd" stroke="#171613" strokeWidth="3" />
+                <path d="M151 128H181M210 128H241" stroke="#716c63" strokeWidth="3" strokeLinecap="round" />
+                <path d="M17 97H407" stroke="#fffdf7" strokeWidth="2" opacity=".8" />
                 <rect x="133" y="21" width="157" height="82" rx="4" fill="#23211d" stroke="#171613" strokeWidth="5" />
                 <rect x="142" y="30" width="139" height="64" fill="#b9d5dd" />
                 <path d="M150 79L184 46L208 69L230 44L272 82V94H150Z" fill="#758e84" />
@@ -354,6 +388,25 @@ export default function Room() {
                 <path d="M80 98H126" stroke="#292722" strokeWidth="5" />
                 <rect x="318" y="59" width="10" height="36" rx="5" fill="#26241f" />
                 <ellipse cx="323" cy="57" rx="14" ry="7" fill="#f7f4ed" stroke="#171613" strokeWidth="3" />
+              </g>
+            </RoomItem>
+
+            <RoomItem id="avatar" label="Abhijeet sitting at his desk" {...positionsFor("avatar")} {...itemHandlers}>
+              <g>
+                <ellipse cx="112" cy="211" rx="105" ry="12" fill="#22201c" opacity=".12" />
+                <path d="M91 89H133L140 133H86Z" fill="#a66549" stroke="#171613" strokeWidth="3" />
+                <ellipse cx="57" cy="62" rx="11" ry="17" fill="#a86448" stroke="#171613" strokeWidth="3" />
+                <ellipse cx="151" cy="62" rx="11" ry="17" fill="#a86448" stroke="#171613" strokeWidth="3" />
+                <path d="M60 42Q60 9 92 4Q127 -4 148 23Q159 37 151 67L141 83Q126 102 103 100Q77 98 65 78Z" fill="#aa6a4e" stroke="#171613" strokeWidth="3" />
+                <path d="M50 67Q42 41 49 21Q58 -2 85 0Q118 -6 142 11Q163 25 159 54L151 75Q147 94 136 96L126 79Q111 87 96 78Q79 74 66 94L58 82Z" fill="#171613" stroke="#11110f" strokeWidth="4" strokeLinejoin="round" />
+                <path d="M57 34Q67 13 84 9M75 42Q90 20 103 16M102 32Q119 11 138 23M124 40Q141 27 153 40M62 58Q69 48 77 46M137 56Q145 48 151 49M72 75Q80 65 90 66M105 68Q118 73 128 63M130 83L140 76" fill="none" stroke="#343431" strokeWidth="3" strokeLinecap="round" />
+                <path d="M78 112Q104 101 135 111L167 122Q185 128 196 147L176 174L157 161V214H67V161L47 177L27 151Q37 128 56 121Z" fill="#181918" stroke="#11110f" strokeWidth="4" strokeLinejoin="round" />
+                <path d="M43 137Q57 127 72 132L64 159L47 173L30 153Z" fill="#202220" stroke="#11110f" strokeWidth="3" />
+                <path d="M158 132Q174 126 188 141L197 157L179 173L160 159Z" fill="#202220" stroke="#11110f" strokeWidth="3" />
+                <path d="M47 155Q32 169 11 187Q5 194 11 201Q16 208 24 203L72 174M180 155Q193 166 218 185Q225 191 219 199Q214 206 206 201L157 173" fill="#aa6a4e" stroke="#171613" strokeWidth="4" strokeLinejoin="round" />
+                <path d="M17 193L24 199M207 192L200 198" stroke="#68402f" strokeWidth="2" strokeLinecap="round" />
+                <path d="M188 177L198 182M186 182L196 187" stroke="#d34855" strokeWidth="4" strokeLinecap="round" />
+                <path d="M73 123Q108 135 151 122M77 150L87 156M143 151L154 145" fill="none" stroke="#454744" strokeWidth="2" opacity=".8" />
               </g>
             </RoomItem>
 
@@ -456,15 +509,44 @@ export default function Room() {
               </g>
             </RoomItem>
 
+            <RoomItem id="photo" label="Photo of Abhijeet" {...positionsFor("photo")} {...itemHandlers}>
+              <g filter="url(#softShadow)">
+                <rect x="0" y="0" width="60" height="84" rx="3" fill="#f7f4eb" stroke="#171613" strokeWidth="3" />
+                <image
+                  href="/abhijeet-profile.jpeg"
+                  x="5"
+                  y="5"
+                  width="50"
+                  height="59"
+                  preserveAspectRatio="xMidYMid slice"
+                />
+                <rect x="5" y="5" width="50" height="59" fill="none" stroke="#7a756b" strokeWidth="1" />
+                <text x="30" y="77" textAnchor="middle" fill="#36332d" fontSize="7" fontFamily="monospace" letterSpacing="1">ABHIJEET</text>
+              </g>
+            </RoomItem>
+
             <RoomItem id="chair" label="Desk chair" {...positionsFor("chair")} {...itemHandlers}>
               <g filter="url(#softShadow)">
-                <path d="M29 0H128Q145 0 145 17V121Q145 141 126 141H33Q12 141 12 121V18Q12 0 29 0Z" fill="#f8f6f0" stroke="#171613" strokeWidth="5" />
-                <path d="M26 88H132" stroke="#aaa69e" strokeWidth="2" />
-                <rect x="47" y="139" width="66" height="34" rx="8" fill="#171613" />
-                <path d="M80 172V217M31 217H129M80 217L38 244M80 217L123 244" stroke="#171613" strokeWidth="9" strokeLinecap="round" />
-                <circle cx="35" cy="248" r="9" fill="#171613" />
-                <circle cx="128" cy="248" r="9" fill="#171613" />
-                <circle cx="80" cy="252" r="9" fill="#171613" />
+                <path d="M30 0H125Q145 0 145 20V119Q145 143 123 143H35Q12 143 12 119V20Q12 0 30 0Z" fill="#292824" stroke="#171613" strokeWidth="5" />
+                <path d="M34 11H121Q133 11 133 25V112Q133 128 119 128H38Q24 128 24 112V25Q24 11 34 11Z" fill="url(#chairFabric)" stroke="#b8b4ab" strokeWidth="2" />
+                <path d="M34 28Q79 40 123 28M29 101Q80 91 128 101" fill="none" stroke="#c4c0b7" strokeWidth="2" />
+                <path d="M31 42L56 73M128 41L104 73" stroke="#e6e3dc" strokeWidth="2" opacity=".7" />
+                <path d="M30 82Q79 71 126 82" fill="none" stroke="#a8a49b" strokeWidth="3" />
+                <path d="M11 83H0Q-8 83 -8 92V103Q-8 112 1 112H14M145 83H157Q166 83 166 93V103Q166 112 157 112H144" fill="#292824" stroke="#171613" strokeWidth="4" />
+                <path d="M-3 87H10V104H-3M151 87H162V104H151" fill="#e6e3dc" stroke="#171613" strokeWidth="3" />
+                <rect x="46" y="138" width="68" height="33" rx="8" fill="#24231f" stroke="#171613" strokeWidth="4" />
+                <path d="M80 170V215M80 215L28 234M80 215L132 234M80 215L41 257M80 215L119 257M80 215V262" fill="none" stroke="#282722" strokeWidth="9" strokeLinecap="round" />
+                <path d="M80 173V214" stroke="#89857c" strokeWidth="3" />
+                <circle cx="28" cy="236" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
+                <circle cx="132" cy="236" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
+                <circle cx="41" cy="259" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
+                <circle cx="119" cy="259" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
+                <circle cx="80" cy="264" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
+                <circle cx="28" cy="234" r="3" fill="#d1cec6" />
+                <circle cx="132" cy="234" r="3" fill="#d1cec6" />
+                <circle cx="41" cy="257" r="3" fill="#d1cec6" />
+                <circle cx="119" cy="257" r="3" fill="#d1cec6" />
+                <circle cx="80" cy="262" r="3" fill="#d1cec6" />
               </g>
             </RoomItem>
           </svg>
