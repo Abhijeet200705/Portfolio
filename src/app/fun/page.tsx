@@ -65,17 +65,17 @@ export default function FunPortfolio() {
             margin: "0 auto",
           }}
         />
-        <footer className={styles.footer} id="contact">
-          <span>Made with curiosity in Bhubaneswar, India.</span>
-          <nav className={styles.footerLinks} aria-label="Portfolio links">
-            <Link href="/">
-              Open the minimal portfolio <span aria-hidden="true">↗</span>
-            </Link>
-          </nav>
-        </footer>
       </section>
 
       <Room />
+      <footer className={styles.footer} id="contact">
+        <span>Made with curiosity in Bhubaneswar, India.</span>
+        <nav className={styles.footerLinks} aria-label="Portfolio links">
+          <Link href="/">
+            Open the minimal portfolio <span aria-hidden="true">↗</span>
+          </Link>
+        </nav>
+      </footer>
     </main>
   );
 }
