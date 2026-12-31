@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import Room from "./room";
 import styles from "./fun-portfolio.module.css";
 
 export const metadata: Metadata = {
@@ -64,16 +65,17 @@ export default function FunPortfolio() {
             margin: "0 auto",
           }}
         />
+        <footer className={styles.footer} id="contact">
+          <span>Made with curiosity in Bhubaneswar, India.</span>
+          <nav className={styles.footerLinks} aria-label="Portfolio links">
+            <Link href="/">
+              Open the minimal portfolio <span aria-hidden="true">↗</span>
+            </Link>
+          </nav>
+        </footer>
       </section>
 
-      <footer className={styles.footer} id="contact">
-        <span>Made with curiosity in Bhubaneswar, India.</span>
-        <nav className={styles.footerLinks} aria-label="Portfolio links">
-          <Link href="/">
-            Open the minimal portfolio <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
-      </footer>
+      <Room />
     </main>
   );
 }
