@@ -265,55 +265,101 @@ export default function Room() {
           >
             <defs>
               <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor={night ? "#686b69" : "#f7f5ef"} />
-                <stop offset="1" stopColor={night ? "#414440" : "#e9e6df"} />
+                <stop offset="0" stopColor={night ? "#555b60" : "#f4f1e9"} />
+                <stop offset=".72" stopColor={night ? "#42464a" : "#e8e3d8"} />
+                <stop offset="1" stopColor={night ? "#383c3f" : "#ded8cc"} />
               </linearGradient>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#7cb6e5" />
-                <stop offset="1" stopColor="#d4e7ef" />
+                <stop offset="0" stopColor={night ? "#26384f" : "#8eb6cb"} />
+                <stop offset="1" stopColor={night ? "#657b8a" : "#e4d8c3"} />
               </linearGradient>
               <pattern id="brick" width="60" height="26" patternUnits="userSpaceOnUse">
-                <rect width="60" height="26" fill="#bf7653" />
-                <path d="M0 13H60M30 0V13M0 13V26M60 13V26" fill="none" stroke="#e2a17b" strokeWidth="3" />
+                <rect width="60" height="26" fill="#a8664d" />
+                <path d="M0 13H60M30 0V13M0 13V26M60 13V26" fill="none" stroke="#d7a184" strokeWidth="2" />
               </pattern>
               <pattern id="floorboards" width="180" height="72" patternUnits="userSpaceOnUse">
-                <rect width="180" height="72" fill="#d2c9b9" />
-                <path d="M0 2H180M0 36H180M0 70H180M55 2V36M145 36V70" fill="none" stroke="#b4a994" strokeWidth="2" />
-                <path d="M12 15H42M104 50H131M153 20H171" stroke="#e4ded2" strokeWidth="2" opacity=".7" />
+                <rect width="180" height="72" fill={night ? "#55514a" : "#b99772"} />
+                <path d="M0 2H180M0 36H180M0 70H180M55 2V36M145 36V70" fill="none" stroke={night ? "#45413b" : "#9a7959"} strokeWidth="2" />
+                <path d="M12 15H42M104 50H131M153 20H171M69 27H93M20 57H38" stroke={night ? "#71695e" : "#d3b995"} strokeWidth="1.5" opacity=".62" />
+              </pattern>
+              <pattern id="plaster" width="84" height="84" patternUnits="userSpaceOnUse">
+                <path d="M7 16L21 13M48 39L69 35M16 68L34 65M59 9L73 7" stroke={night ? "#d2cbbc" : "#8d8374"} strokeWidth="1" opacity=".2" />
+                <circle cx="34" cy="27" r="1" fill={night ? "#d4cbbc" : "#9c9486"} opacity=".2" />
+                <circle cx="70" cy="72" r="1.2" fill={night ? "#d4cbbc" : "#9c9486"} opacity=".16" />
+              </pattern>
+              <pattern id="woodGrain" width="120" height="48" patternUnits="userSpaceOnUse">
+                <rect width="120" height="48" fill="url(#deskWood)" />
+                <path d="M0 11Q35 7 67 11T120 10M0 28Q26 31 56 27T120 29M15 40Q45 37 78 41" fill="none" stroke="#754b32" strokeWidth="1" opacity=".3" />
+                <path d="M32 16Q40 12 47 16M88 34Q94 30 100 34" fill="none" stroke="#e9c49a" strokeWidth="1" opacity=".38" />
               </pattern>
               <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#fbfaf6" />
-                <stop offset="1" stopColor="#d7d3ca" />
+                <stop offset="0" stopColor="#fffdf8" />
+                <stop offset=".58" stopColor="#e9e3d8" />
+                <stop offset="1" stopColor="#c9c0b2" />
               </linearGradient>
               <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#292c2d" />
-                <stop offset=".65" stopColor="#141514" />
-                <stop offset="1" stopColor="#30363a" />
+                <stop offset="0" stopColor="#353b3d" />
+                <stop offset=".55" stopColor="#181b1d" />
+                <stop offset="1" stopColor="#292d2e" />
               </linearGradient>
-              <linearGradient id="chairFabric" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#dbd8d0" />
-                <stop offset=".5" stopColor="#fbfaf6" />
-                <stop offset="1" stopColor="#d9d6ce" />
+              <linearGradient id="chairFabric" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#d8d3c9" />
+                <stop offset=".42" stopColor="#f5f1e8" />
+                <stop offset="1" stopColor="#c2bcaf" />
+              </linearGradient>
+              <linearGradient id="deskWood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#c79a6f" />
+                <stop offset=".48" stopColor="#a77853" />
+                <stop offset="1" stopColor="#775139" />
+              </linearGradient>
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2=".7">
+                <stop offset="0" stopColor="#d99a70" />
+                <stop offset=".48" stopColor="#bb7956" />
+                <stop offset="1" stopColor="#8f563f" />
+              </linearGradient>
+              <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1">
+                <stop offset="0" stopColor="#302b29" />
+                <stop offset=".42" stopColor="#181716" />
+                <stop offset="1" stopColor="#0d0d0c" />
+              </linearGradient>
+              <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#343533" />
+                <stop offset=".38" stopColor="#191a19" />
+                <stop offset="1" stopColor="#0d0e0e" />
+              </linearGradient>
+              <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#555b5b" />
+                <stop offset=".35" stopColor="#d8d8d2" />
+                <stop offset=".68" stopColor="#777e7c" />
+                <stop offset="1" stopColor="#343a39" />
               </linearGradient>
               <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
-                <feDropShadow dx="0" dy="9" stdDeviation="8" floodColor="#28241d" floodOpacity=".18" />
+                <feDropShadow dx="0" dy="11" stdDeviation="10" floodColor="#24201a" floodOpacity=".23" />
+              </filter>
+              <filter id="contactShadow" x="-50%" y="-50%" width="200%" height="220%">
+                <feGaussianBlur stdDeviation="9" />
               </filter>
               <radialGradient id="lampGlow">
-                <stop offset="0" stopColor="#ffe48a" stopOpacity=".68" />
-                <stop offset="1" stopColor="#ffe48a" stopOpacity="0" />
+                <stop offset="0" stopColor="#f4c978" stopOpacity=".52" />
+                <stop offset="1" stopColor="#f4c978" stopOpacity="0" />
               </radialGradient>
             </defs>
 
-            <rect width="1200" height="720" fill={night ? "#343832" : "#e9e7e2"} />
-            <path d="M74 54H1128V560H74Z" fill="url(#wall)" stroke="#24221e" strokeWidth="2" />
-            <path d="M74 560H1128L1200 720H0Z" fill={night ? "#55584f" : "url(#floorboards)"} />
-            <path d="M74 560H1128M0 686H1200M155 565L95 720M365 565L335 720M585 565L585 720M805 565L855 720M1015 565L1115 720" fill="none" stroke="#9f988a" strokeWidth="2" opacity=".65" />
-            <path d="M84 553H1118" stroke="#25231f" strokeWidth="4" />
-            <ellipse cx="650" cy="650" rx="270" ry="66" fill="#ebe9e2" stroke="#777168" strokeWidth="10" opacity=".75" />
-            <ellipse cx="650" cy="646" rx="246" ry="59" fill="#f7f5ef" stroke="#292722" strokeWidth="3" />
-            <ellipse cx="650" cy="646" rx="198" ry="43" fill="none" stroke="#55514a" strokeWidth="2" />
-            <ellipse cx="650" cy="646" rx="174" ry="32" fill="none" stroke="#c7c2b8" strokeWidth="1.5" strokeDasharray="3 8" />
-            <text x="650" y="653" textAnchor="middle" fill="#68635c" fontFamily="monospace" fontSize="13" letterSpacing="2">DRAG THINGS · CLICK TO EXPLORE</text>
+            <rect width="1200" height="720" fill={night ? "#34383a" : "#e9e5dc"} />
+            <path d="M74 54H1128V560H74Z" fill="url(#wall)" stroke={night ? "#25292b" : "#807869"} strokeWidth="2" />
+            <path d="M74 54H1128V560H74Z" fill="url(#plaster)" opacity=".62" pointerEvents="none" />
+            <path d="M74 560H1128L1200 720H0Z" fill={night ? "#474641" : "url(#floorboards)"} />
+            <path d="M74 560H1128M0 686H1200M155 565L95 720M365 565L335 720M585 565L585 720M805 565L855 720M1015 565L1115 720" fill="none" stroke={night ? "#292b2b" : "#785f47"} strokeWidth="2" opacity=".48" />
+            <path d="M74 544H1128V563H74Z" fill={night ? "#303334" : "#a99274"} />
+            <path d="M74 544H1128V548H74Z" fill={night ? "#71716b" : "#d8c9b2"} opacity=".72" />
+            <path d="M84 560H1118" stroke={night ? "#292b2b" : "#685842"} strokeWidth="2" opacity=".7" />
+            <ellipse cx="650" cy="662" rx="280" ry="54" fill="#25211d" opacity=".17" filter="url(#contactShadow)" />
+            <ellipse cx="650" cy="650" rx="270" ry="66" fill={night ? "#8c8981" : "#9c8873"} opacity=".48" />
+            <ellipse cx="650" cy="644" rx="251" ry="61" fill={night ? "#6d6d67" : "#d3c9b8"} />
+            <ellipse cx="650" cy="644" rx="239" ry="52" fill={night ? "#424546" : "#d9d0c2"} stroke={night ? "#25292b" : "#756a5c"} strokeWidth="2" />
+            <ellipse cx="650" cy="644" rx="226" ry="42" fill={night ? "#535654" : "#e5ddd0"} stroke={night ? "#898880" : "#b2a48f"} strokeWidth="1" />
+            <ellipse cx="650" cy="644" rx="214" ry="33" fill="none" stroke={night ? "#363a3b" : "#998b77"} strokeWidth="1.5" strokeDasharray="2 7" opacity=".8" />
+            <path d="M501 646Q650 619 799 646M512 658Q650 634 788 658" fill="none" stroke={night ? "#91918a" : "#b9aa94"} strokeWidth="1" opacity=".6" />
             <text x="452" y="140" fill={night ? "#f5f1e8" : "#171613"} fontFamily="Arial, sans-serif" fontSize="38" fontWeight="800">Welcome to my</text>
             <g transform="rotate(-2 870 127)">
               <rect x="790" y="92" width="168" height="52" rx="11" fill="#171613" />
@@ -336,14 +382,16 @@ export default function Room() {
                 ) : weather === "sunny" ? (
                   <circle cx="202" cy="57" r="21" fill="#ffe171" />
                 ) : null}
-                <path d="M18 105Q34 82 53 101Q70 73 93 101Q113 91 128 110H18ZM160 86Q177 63 196 82Q217 68 238 91V115H160Z" fill={night ? "#c1c8cb" : "#fafafa"} />
+                <path d="M18 105Q34 82 53 101Q70 73 93 101Q113 91 128 110H18ZM160 86Q177 63 196 82Q217 68 238 91V115H160Z" fill={night ? "#c1c8cb" : "#f4f1e8"} opacity=".94" />
                 {(weather === "rain" || weather === "storm") && (
                   <path d="M54 91L49 105M86 99L81 113M183 79L178 94M218 88L213 103" stroke="#d7edf3" strokeWidth="3" />
                 )}
                 {weather === "fog" && <rect x="18" y="84" width="234" height="82" fill="#f5f3ec" opacity=".5" />}
-                <path d="M17 139H253V183H17Z" fill="#86b9d7" />
-                <path d="M17 152H252V192H17Z" fill="#72869b" />
-                <path d="M26 129H54V184H26ZM60 140H93V184H60ZM99 126H130V184H99ZM139 146H171V184H139ZM183 132H215V184H183ZM222 143H248V184H222Z" fill="#485667" />
+                <path d="M18 132Q53 121 88 132T158 132T253 129V183H18Z" fill="#81958a" opacity=".7" />
+                <path d="M17 145Q49 134 80 143T142 141T202 144T253 138V185H17Z" fill="#64776f" />
+                <path d="M27 131V158M37 127V154M60 140V161M75 136V160M100 128V156M118 132V158M146 141V163M166 136V159M190 131V158M217 140V162M238 134V160" stroke="#aeb5a4" strokeWidth="1.3" opacity=".55" />
+                <path d="M21 166Q35 151 48 166Q61 150 76 168Q91 149 110 168Q123 151 137 168Q155 148 173 168Q188 151 202 167Q220 147 237 166L253 160V188H18Z" fill="#526b54" />
+                <path d="M22 172Q39 164 53 173T86 171T118 173T151 170T187 173T224 169T251 172" fill="none" stroke="#91a17a" strokeWidth="4" opacity=".66" />
                 <path d="M17 183H253V218H17Z" fill="url(#brick)" />
                 <path d="M136 18V217M18 119H252" stroke="#fbf8ef" strokeWidth="10" />
                 <path d="M4 -3H266M-14 0V230M284 0V230" stroke="#181714" strokeWidth="9" />
@@ -358,55 +406,68 @@ export default function Room() {
 
             <RoomItem id="bed" label="Bed" {...positionsFor("bed")} {...itemHandlers}>
               <g filter="url(#softShadow)">
-                <rect x="2" y="5" width="288" height="212" rx="17" fill="#272622" stroke="#171613" strokeWidth="5" />
-                <rect x="14" y="17" width="264" height="187" rx="10" fill="url(#linen)" stroke="#bcb7ac" strokeWidth="2" />
-                <path d="M8 210H304L292 238H12Z" fill="#5b493d" stroke="#171613" strokeWidth="4" />
-                <path d="M18 105Q80 81 136 105L176 124L176 152Q98 137 18 163Z" fill="#f7f4ed" stroke="#171613" strokeWidth="3" />
-                <path d="M133 105Q196 79 264 105L265 153Q201 134 140 160L124 134Z" fill="#f7f4ed" stroke="#171613" strokeWidth="3" />
-                <path d="M31 112Q74 103 112 113M150 113Q197 101 244 112" fill="none" stroke="#d0cbc1" strokeWidth="2" />
-                <path d="M-5 153Q70 115 148 147Q224 168 296 132L298 218Q174 240 3 222Z" fill="url(#blanket)" stroke="#171613" strokeWidth="4" />
-                <path d="M7 164Q80 133 147 159Q213 183 287 148M8 216Q137 231 291 210" fill="none" stroke="#626665" strokeWidth="2" opacity=".7" />
-                <path d="M48 177Q73 169 98 178M159 181Q185 192 215 180M52 203Q76 196 101 205" fill="none" stroke="#777a76" strokeWidth="1.5" opacity=".75" />
-                <path d="M7 219H299" stroke="#171613" strokeWidth="6" />
+                <ellipse cx="150" cy="225" rx="155" ry="15" fill="#211c17" opacity=".2" filter="url(#contactShadow)" />
+                <path d="M5 40Q7 12 33 12H258Q283 12 286 39V203H5Z" fill="#584638" stroke="#33281f" strokeWidth="4" />
+                <path d="M16 43Q17 25 36 25H255Q273 25 275 44V182H16Z" fill="url(#chairFabric)" stroke="#b7a995" strokeWidth="2" />
+                <path d="M27 48V171M264 48V171" stroke="#c4b9a8" strokeWidth="2" opacity=".65" />
+                <path d="M8 189Q150 180 292 191L284 227H16Z" fill="url(#deskWood)" stroke="#4a3628" strokeWidth="4" />
+                <path d="M22 196Q150 188 277 198" fill="none" stroke="#e0bd94" strokeWidth="2" opacity=".72" />
+                <path d="M31 50Q76 36 126 53L177 78L176 122Q94 111 23 136Z" fill="url(#linen)" stroke="#c3b9aa" strokeWidth="2" />
+                <path d="M146 54Q202 34 258 55L265 128Q210 106 145 133L125 88Z" fill="url(#linen)" stroke="#c3b9aa" strokeWidth="2" />
+                <path d="M36 61Q77 50 110 62M156 62Q199 49 241 61" fill="none" stroke="#fffdf8" strokeWidth="2" opacity=".8" />
+                <path d="M9 119Q66 94 126 119Q197 146 290 108L294 193Q220 222 134 204Q58 193 5 210Z" fill="url(#blanket)" stroke="#171819" strokeWidth="3" />
+                <path d="M12 132Q72 108 126 132Q194 161 284 120M10 181Q92 196 146 195M153 196Q220 205 289 181" fill="none" stroke="#707475" strokeWidth="2" opacity=".58" />
+                <path d="M30 146Q58 137 87 143M177 164Q205 175 242 160M35 180Q64 173 93 180" fill="none" stroke="#929696" strokeWidth="1.2" opacity=".55" />
+                <path d="M10 207Q148 229 291 202" fill="none" stroke="#4a3628" strokeWidth="5" />
+                <path d="M28 228V238M266 225V237" stroke="#38291f" strokeWidth="8" strokeLinecap="round" />
               </g>
             </RoomItem>
 
             <RoomItem id="desk" label="Desk" {...positionsFor("desk")} {...itemHandlers}>
               <g filter="url(#softShadow)">
-                <rect x="16" y="93" width="392" height="22" rx="8" fill="#f8f6f0" stroke="#171613" strokeWidth="4" />
-                <path d="M37 115V233M389 115V233" stroke="#171613" strokeWidth="9" />
-                <path d="M45 119V231M382 119V231" stroke="#fdfbf7" strokeWidth="4" />
-                <rect x="130" y="116" width="132" height="28" rx="3" fill="#e8e5dd" stroke="#171613" strokeWidth="3" />
-                <path d="M151 128H181M210 128H241" stroke="#716c63" strokeWidth="3" strokeLinecap="round" />
-                <path d="M17 97H407" stroke="#fffdf7" strokeWidth="2" opacity=".8" />
-                <rect x="133" y="21" width="157" height="82" rx="4" fill="#23211d" stroke="#171613" strokeWidth="5" />
-                <rect x="142" y="30" width="139" height="64" fill="#b9d5dd" />
-                <path d="M150 79L184 46L208 69L230 44L272 82V94H150Z" fill="#758e84" />
-                <circle cx="256" cy="44" r="9" fill="#f8e29b" />
-                <rect x="196" y="103" width="31" height="8" fill="#26231f" />
-                <rect x="88" y="78" width="27" height="18" rx="3" fill="#3b3934" />
+                <ellipse cx="211" cy="235" rx="205" ry="16" fill="#211c17" opacity=".19" filter="url(#contactShadow)" />
+                <path d="M36 113V231M388 113V231" stroke="#503a2b" strokeWidth="13" />
+                <path d="M42 117V228M382 117V228" stroke="#d1a77c" strokeWidth="3" opacity=".72" />
+                <path d="M16 95Q16 89 24 89H400Q408 89 408 96V113H16Z" fill="url(#woodGrain)" stroke="#523a29" strokeWidth="4" />
+                <path d="M21 96H402" stroke="#e3bd95" strokeWidth="2" opacity=".75" />
+                <path d="M129 115H264V143Q264 147 259 147H134Q129 147 129 143Z" fill="#9a6c4a" stroke="#523a29" strokeWidth="2" />
+                <path d="M133 120H260V139H133Z" fill="url(#deskWood)" />
+                <path d="M149 128H183M211 128H243" stroke="#d7b38f" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="197" cy="133" r="2.5" fill="#493526" />
+                <rect x="133" y="21" width="157" height="82" rx="5" fill="#191b1c" stroke="#393b3b" strokeWidth="5" />
+                <rect x="142" y="30" width="139" height="64" fill="#17232a" />
+                <path d="M150 82L184 47L208 69L230 43L272 81V94H150Z" fill="#63776f" />
+                <path d="M153 87H268M161 39H207" stroke="#9db2b0" strokeWidth="1.5" opacity=".55" />
+                <circle cx="256" cy="44" r="9" fill="#e4c985" />
+                <rect x="196" y="103" width="31" height="8" fill="#353535" />
+                <path d="M182 110H241" stroke="#555758" strokeWidth="3" />
+                <rect x="88" y="78" width="27" height="18" rx="3" fill="#35383a" />
                 <path d="M80 98H126" stroke="#292722" strokeWidth="5" />
-                <rect x="318" y="59" width="10" height="36" rx="5" fill="#26241f" />
-                <ellipse cx="323" cy="57" rx="14" ry="7" fill="#f7f4ed" stroke="#171613" strokeWidth="3" />
+                <rect x="318" y="59" width="10" height="36" rx="5" fill="#383b3c" />
+                <ellipse cx="323" cy="57" rx="14" ry="7" fill="#eee9df" stroke="#343433" strokeWidth="2" />
               </g>
             </RoomItem>
 
             <RoomItem id="avatar" label="Abhijeet sitting at his desk" {...positionsFor("avatar")} {...itemHandlers}>
               <g>
-                <ellipse cx="112" cy="211" rx="105" ry="12" fill="#22201c" opacity=".12" />
-                <path d="M91 89H133L140 133H86Z" fill="#a66549" stroke="#171613" strokeWidth="3" />
-                <ellipse cx="57" cy="62" rx="11" ry="17" fill="#a86448" stroke="#171613" strokeWidth="3" />
-                <ellipse cx="151" cy="62" rx="11" ry="17" fill="#a86448" stroke="#171613" strokeWidth="3" />
-                <path d="M60 42Q60 9 92 4Q127 -4 148 23Q159 37 151 67L141 83Q126 102 103 100Q77 98 65 78Z" fill="#aa6a4e" stroke="#171613" strokeWidth="3" />
-                <path d="M50 67Q42 41 49 21Q58 -2 85 0Q118 -6 142 11Q163 25 159 54L151 75Q147 94 136 96L126 79Q111 87 96 78Q79 74 66 94L58 82Z" fill="#171613" stroke="#11110f" strokeWidth="4" strokeLinejoin="round" />
-                <path d="M57 34Q67 13 84 9M75 42Q90 20 103 16M102 32Q119 11 138 23M124 40Q141 27 153 40M62 58Q69 48 77 46M137 56Q145 48 151 49M72 75Q80 65 90 66M105 68Q118 73 128 63M130 83L140 76" fill="none" stroke="#343431" strokeWidth="3" strokeLinecap="round" />
-                <path d="M78 112Q104 101 135 111L167 122Q185 128 196 147L176 174L157 161V214H67V161L47 177L27 151Q37 128 56 121Z" fill="#181918" stroke="#11110f" strokeWidth="4" strokeLinejoin="round" />
-                <path d="M43 137Q57 127 72 132L64 159L47 173L30 153Z" fill="#202220" stroke="#11110f" strokeWidth="3" />
-                <path d="M158 132Q174 126 188 141L197 157L179 173L160 159Z" fill="#202220" stroke="#11110f" strokeWidth="3" />
-                <path d="M47 155Q32 169 11 187Q5 194 11 201Q16 208 24 203L72 174M180 155Q193 166 218 185Q225 191 219 199Q214 206 206 201L157 173" fill="#aa6a4e" stroke="#171613" strokeWidth="4" strokeLinejoin="round" />
-                <path d="M17 193L24 199M207 192L200 198" stroke="#68402f" strokeWidth="2" strokeLinecap="round" />
-                <path d="M188 177L198 182M186 182L196 187" stroke="#d34855" strokeWidth="4" strokeLinecap="round" />
-                <path d="M73 123Q108 135 151 122M77 150L87 156M143 151L154 145" fill="none" stroke="#454744" strokeWidth="2" opacity=".8" />
+                <ellipse cx="111" cy="211" rx="91" ry="13" fill="#211c17" opacity=".2" filter="url(#contactShadow)" />
+                <path d="M78 126C59 119 40 107 28 92C18 80 18 67 28 59C38 52 49 60 55 73L69 50C75 39 84 33 92 37C100 41 98 50 92 58L78 79C71 90 73 99 86 108L92 115C87 122 83 126 78 126Z" fill="url(#skin)" stroke="#754b39" strokeWidth="2.5" strokeLinejoin="round" />
+                <path d="M32 64Q39 60 45 70M37 88Q46 99 56 104" fill="none" stroke="#e0aa7f" strokeWidth="2" strokeLinecap="round" opacity=".75" />
+                <g transform="translate(222 0) scale(-1 1)">
+                  <path d="M78 126C59 119 40 107 28 92C18 80 18 67 28 59C38 52 49 60 55 73L69 50C75 39 84 33 92 37C100 41 98 50 92 58L78 79C71 90 73 99 86 108L92 115C87 122 83 126 78 126Z" fill="url(#skin)" stroke="#754b39" strokeWidth="2.5" strokeLinejoin="round" />
+                  <path d="M32 64Q39 60 45 70M37 88Q46 99 56 104" fill="none" stroke="#e0aa7f" strokeWidth="2" strokeLinecap="round" opacity=".75" />
+                </g>
+                <path d="M79 105Q104 94 137 105L169 118Q184 125 195 145L177 170L158 157V215H62V157L43 171L25 145Q37 125 53 118Z" fill="url(#shirt)" stroke="#101111" strokeWidth="3" strokeLinejoin="round" />
+                <path d="M80 107Q109 123 138 107M62 145Q76 157 95 157M160 145Q145 157 127 157" fill="none" stroke="#565753" strokeWidth="2" opacity=".72" />
+                <path d="M68 128Q83 135 98 141M151 128Q137 136 122 141M66 178Q83 173 101 179M158 178Q140 173 123 179" fill="none" stroke="#71716b" strokeWidth="1.5" opacity=".55" />
+                <path d="M79 119L95 132M143 119L127 132" fill="none" stroke="#0d0e0e" strokeWidth="3" />
+                <path d="M77 160Q110 166 143 160" fill="none" stroke="#090a0a" strokeWidth="2" opacity=".8" />
+                <path d="M91 96H131L140 124Q112 139 82 124Z" fill="url(#skin)" stroke="#86563f" strokeWidth="2" />
+                <ellipse cx="111" cy="55" rx="49" ry="49" fill="url(#skin)" stroke="#704836" strokeWidth="2.5" />
+                <path d="M62 63Q53 28 75 10Q96 -7 128 3Q153 9 162 32L158 59Q152 69 143 73L137 50Q125 43 113 47Q95 49 83 69L73 77Z" fill="url(#hair)" stroke="#111110" strokeWidth="3" strokeLinejoin="round" />
+                <path d="M68 31Q78 10 97 7M91 28Q107 7 128 12M118 32Q138 17 153 34" fill="none" stroke="#5a5149" strokeWidth="2.5" strokeLinecap="round" opacity=".56" />
+                <path d="M72 54Q76 44 85 42M138 45Q148 46 152 55" fill="none" stroke="#302d2a" strokeWidth="2" opacity=".65" />
+                <path d="M61 77Q76 89 91 93M155 76Q144 88 131 93" fill="none" stroke="#945d43" strokeWidth="2" opacity=".55" />
               </g>
             </RoomItem>
 
@@ -527,16 +588,19 @@ export default function Room() {
 
             <RoomItem id="chair" label="Desk chair" {...positionsFor("chair")} {...itemHandlers}>
               <g filter="url(#softShadow)">
-                <path d="M30 0H125Q145 0 145 20V119Q145 143 123 143H35Q12 143 12 119V20Q12 0 30 0Z" fill="#292824" stroke="#171613" strokeWidth="5" />
-                <path d="M34 11H121Q133 11 133 25V112Q133 128 119 128H38Q24 128 24 112V25Q24 11 34 11Z" fill="url(#chairFabric)" stroke="#b8b4ab" strokeWidth="2" />
-                <path d="M34 28Q79 40 123 28M29 101Q80 91 128 101" fill="none" stroke="#c4c0b7" strokeWidth="2" />
-                <path d="M31 42L56 73M128 41L104 73" stroke="#e6e3dc" strokeWidth="2" opacity=".7" />
-                <path d="M30 82Q79 71 126 82" fill="none" stroke="#a8a49b" strokeWidth="3" />
-                <path d="M11 83H0Q-8 83 -8 92V103Q-8 112 1 112H14M145 83H157Q166 83 166 93V103Q166 112 157 112H144" fill="#292824" stroke="#171613" strokeWidth="4" />
-                <path d="M-3 87H10V104H-3M151 87H162V104H151" fill="#e6e3dc" stroke="#171613" strokeWidth="3" />
-                <rect x="46" y="138" width="68" height="33" rx="8" fill="#24231f" stroke="#171613" strokeWidth="4" />
-                <path d="M80 170V215M80 215L28 234M80 215L132 234M80 215L41 257M80 215L119 257M80 215V262" fill="none" stroke="#282722" strokeWidth="9" strokeLinecap="round" />
-                <path d="M80 173V214" stroke="#89857c" strokeWidth="3" />
+                <ellipse cx="80" cy="264" rx="86" ry="13" fill="#211c17" opacity=".16" filter="url(#contactShadow)" />
+                <path d="M30 0H125Q145 0 145 22V113Q145 143 122 143H34Q11 143 11 115V21Q11 0 30 0Z" fill="#373735" stroke="#252524" strokeWidth="4" />
+                <path d="M34 9H121Q135 9 135 25V108Q135 130 119 130H38Q21 130 21 109V25Q21 9 34 9Z" fill="url(#chairFabric)" stroke="#a8a296" strokeWidth="1.5" />
+                <path d="M33 22Q78 34 124 22M28 107Q80 95 128 107" fill="none" stroke="#d8d2c7" strokeWidth="1.5" />
+                <path d="M30 39Q40 61 56 76M127 39Q116 62 101 76" fill="none" stroke="#b4ad9f" strokeWidth="2" opacity=".8" />
+                <path d="M35 88Q79 76 121 88" fill="none" stroke="#c2bbaf" strokeWidth="2" />
+                <path d="M42 48Q78 58 113 48" fill="none" stroke="#fffdf8" strokeWidth="2" opacity=".55" />
+                <path d="M11 82H0Q-8 82 -8 92V103Q-8 112 1 112H13M145 82H157Q166 82 166 92V103Q166 112 157 112H145" fill="none" stroke="#373735" strokeWidth="8" strokeLinecap="round" />
+                <path d="M-3 87H10V104H-3M151 87H162V104H151" fill="url(#metal)" stroke="#3b3b39" strokeWidth="2" />
+                <path d="M42 137Q80 127 118 137L112 169H48Z" fill="url(#chairFabric)" stroke="#373735" strokeWidth="4" />
+                <path d="M50 145Q80 138 110 145" fill="none" stroke="#b7b0a5" strokeWidth="2" />
+                <path d="M80 169V215M80 215L28 234M80 215L132 234M80 215L41 257M80 215L119 257M80 215V262" fill="none" stroke="url(#metal)" strokeWidth="9" strokeLinecap="round" />
+                <path d="M80 173V214" stroke="#e5e3dd" strokeWidth="2" />
                 <circle cx="28" cy="236" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
                 <circle cx="132" cy="236" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
                 <circle cx="41" cy="259" r="10" fill="#211f1c" stroke="#11110f" strokeWidth="3" />
